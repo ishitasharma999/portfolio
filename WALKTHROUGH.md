@@ -71,9 +71,10 @@ Playwright runs against the **production build** (`npx expo serve` on `dist/`), 
 
 Selectors: `getByRole("heading", { level: 1 })` for semantics, and `getByTestId` for structure. React Native's `testID` becomes `data-testid` on web, so the same IDs would work with native test tools like Maestro or Detox.
 
-The three tests:
-1. **Content**: hero, all six sections, six project cards with one metric each, no horizontal overflow (a real mobile layout check).
+The four tests:
+1. **Content**: hero, every section, projects in the right order with at most one metric each, no horizontal overflow (a real mobile layout check).
 2. **Contact links**: correct `mailto:` and LinkedIn `href`s.
 3. **Theme toggle**: clicking flips the `dark` class on `<html>` and back.
+4. **Confidentiality**: the rendered page text contains no confidential names and no em dashes.
 
 **Likely question:** "Why E2E and not unit tests here?" The risk in this app is integration: the build pipeline, static rendering, hydration and styling. Unit tests would not have caught the missing `headNodes` bug; the E2E suite did.

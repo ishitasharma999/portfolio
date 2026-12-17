@@ -3,16 +3,18 @@ import { ScrollView, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
 import { Chip } from "@/components/chip";
+import { EarlierProjects } from "@/components/earlier-projects";
 import { ProjectCard } from "@/components/project-card";
 import { Section } from "@/components/section";
 import { ThemeToggle } from "@/components/theme-toggle";
-import { education, experience, profile, projects, skills } from "@/data/profile";
+import { education, experience, profile, skills, workStyle } from "@/data/profile";
+import { earlierProjects, projects } from "@/data/projects";
 
 export default function Home() {
   return (
     <SafeAreaView edges={["top"]} className="flex-1 bg-zinc-50 dark:bg-zinc-950">
       <ScrollView contentContainerClassName="px-5 pb-16 pt-8 md:pt-16">
-        <View className="mx-auto w-full max-w-3xl">
+        <View className="mx-auto w-full max-w-6xl">
           {/* Hero */}
           <View className="flex-row items-start justify-between">
             <View className="flex-1 pr-4">
@@ -48,7 +50,16 @@ export default function Home() {
           </View>
 
           <Section id="about" title="About">
-            <Text className="text-base leading-7 text-zinc-700 dark:text-zinc-300">{profile.about}</Text>
+            <Text className="max-w-3xl text-base leading-7 text-zinc-700 dark:text-zinc-300">{profile.about}</Text>
+          </Section>
+
+          <Section id="how-i-work" title="How I work">
+            {workStyle.map((w) => (
+              <Text key={w.title} className="mb-2 max-w-3xl text-base leading-7 text-zinc-700 dark:text-zinc-300">
+                <Text className="font-semibold text-zinc-900 dark:text-zinc-50">{w.title}: </Text>
+                {w.detail}
+              </Text>
+            ))}
           </Section>
 
           <Section id="experience" title="Experience">
@@ -67,11 +78,12 @@ export default function Home() {
           </Section>
 
           <Section id="projects" title="Projects">
-            <View className="flex-row flex-wrap justify-between">
+            <View className="-mx-2 flex-row flex-wrap">
               {projects.map((p) => (
                 <ProjectCard key={p.id} project={p} />
               ))}
             </View>
+            <EarlierProjects items={earlierProjects} />
           </Section>
 
           <Section id="skills" title="Skills">

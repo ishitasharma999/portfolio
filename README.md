@@ -54,9 +54,10 @@ npm run test:e2e     # serves dist/ and runs the tests on desktop and mobile vie
 
 The tests check that:
 
-1. Every section renders, there are six project cards with one metric each, and the page has no horizontal overflow
+1. Every section renders, projects appear newest first with at most one metric each, and the page has no horizontal overflow
 2. The email and LinkedIn links have the correct `href`s
 3. The theme toggle switches the `dark` class on `<html>` both ways
+4. The rendered page contains no confidential names and no em dashes
 
 ## Deploy
 

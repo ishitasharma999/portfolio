@@ -37,7 +37,8 @@
     "typecheck": "tsc --noEmit",
     "export:web": "expo export -p web",
     "test:e2e": "playwright test",
-    "deploy": "expo export -p web && npx eas-cli@latest deploy --prod"
+    "deploy": "expo export -p web && npx eas-cli@latest deploy --prod",
+    "check:content": "node scripts/check-content.mjs"
   },
   "private": true
 }
