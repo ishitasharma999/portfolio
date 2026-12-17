@@ -2,19 +2,19 @@
 
 A one-page portfolio built as a **universal Expo app**: the same TypeScript codebase runs as a statically rendered website and as an iOS/Android app in Expo Go.
 
-**Live site:** _add your EAS Hosting URL here_
+**Live site:** https://ishita-portfolio.expo.app
 
 ## Stack
 
-| Layer | Choice | Why |
-| --- | --- | --- |
-| Framework | Expo SDK 58, React Native 0.88, React 19 | One codebase for web, iOS and Android |
-| Routing | Expo Router (file-based, `src/app/`) | Same routes on every platform; static HTML per route on web |
-| Styling | NativeWind v4 (Tailwind CSS v3) | Tailwind classes compiled to native styles on mobile and to real CSS on web |
-| Web output | `"output": "static"` | Pre-rendered HTML at build time: fast first paint, crawlable, no server needed |
-| Hosting | EAS Hosting | Built for Expo Router web exports; immutable deploys with instant rollback |
-| Tests | Playwright | E2E tests against the production build, on desktop and an emulated phone |
-| CI/CD | GitHub Actions | Typecheck, build and test on every PR; deploy on push to `main` |
+| Layer      | Choice                                   | Why                                                                            |
+| ---------- | ---------------------------------------- | ------------------------------------------------------------------------------ |
+| Framework  | Expo SDK 58, React Native 0.88, React 19 | One codebase for web, iOS and Android                                          |
+| Routing    | Expo Router (file-based, `src/app/`)     | Same routes on every platform; static HTML per route on web                    |
+| Styling    | NativeWind v4 (Tailwind CSS v3)          | Tailwind classes compiled to native styles on mobile and to real CSS on web    |
+| Web output | `"output": "static"`                     | Pre-rendered HTML at build time: fast first paint, crawlable, no server needed |
+| Hosting    | EAS Hosting                              | Built for Expo Router web exports; immutable deploys with instant rollback     |
+| Tests      | Playwright                               | E2E tests against the production build, on desktop and an emulated phone       |
+| CI/CD      | GitHub Actions                           | Typecheck, build and test on every PR; deploy on push to `main`                |
 
 ## Project structure
 
@@ -53,6 +53,7 @@ npm run test:e2e     # serves dist/ and runs the tests on desktop and mobile vie
 ```
 
 The tests check that:
+
 1. Every section renders, there are six project cards with one metric each, and the page has no horizontal overflow
 2. The email and LinkedIn links have the correct `href`s
 3. The theme toggle switches the `dark` class on `<html>` both ways
