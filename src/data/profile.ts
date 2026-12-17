@@ -1,7 +1,7 @@
 // All site content lives here, separate from layout, so it can be edited without touching components.
 
 // Set this to the public GitHub repo URL once the repo exists.
-export const REPO_URL = "https://github.com/YOUR_GITHUB_USERNAME/portfolio";
+export const REPO_URL = "https://github.com/ishitasharma999/portfolio";
 
 export const profile = {
   name: "Ishita Sharma",
@@ -48,7 +48,13 @@ export const projects: Project[] = [
     summary:
       "Zero-code configurable Help Center in React and Node.js with a custom Admin Panel.",
     metric: "Content updates went from 2-3 days to under 5 minutes",
-    stack: ["React", "Node.js", "Azure Static Web Apps", "Function Apps", "CDN"],
+    stack: [
+      "React",
+      "Node.js",
+      "Azure Static Web Apps",
+      "Function Apps",
+      "CDN",
+    ],
   },
   {
     id: "qms",
@@ -91,7 +97,14 @@ export const projects: Project[] = [
     summary:
       "Universal Expo app: one codebase runs on web, iOS and Android. Statically rendered for the web, tested with Playwright and deployed by GitHub Actions.",
     metric: "One codebase for web, iOS and Android",
-    stack: ["Expo", "Expo Router", "NativeWind", "EAS Hosting", "Playwright", "GitHub Actions"],
+    stack: [
+      "Expo",
+      "Expo Router",
+      "NativeWind",
+      "EAS Hosting",
+      "Playwright",
+      "GitHub Actions",
+    ],
     link: { label: "View the repo", href: REPO_URL },
   },
 ];
@@ -99,7 +112,16 @@ export const projects: Project[] = [
 export const skills: { group: string; items: string[] }[] = [
   {
     group: "Frontend",
-    items: ["React.js", "Next.js", "Redux", "TypeScript", "JavaScript", "HTML5", "CSS3", "Tailwind CSS"],
+    items: [
+      "React.js",
+      "Next.js",
+      "Redux",
+      "TypeScript",
+      "JavaScript",
+      "HTML5",
+      "CSS3",
+      "Tailwind CSS",
+    ],
   },
   {
     group: "Mobile and universal",
@@ -107,7 +129,16 @@ export const skills: { group: string; items: string[] }[] = [
   },
   {
     group: "Backend and data",
-    items: ["Node.js", "Express.js", "REST APIs", "GraphQL", "MongoDB", "PostgreSQL", "MySQL", "Redis"],
+    items: [
+      "Node.js",
+      "Express.js",
+      "REST APIs",
+      "GraphQL",
+      "MongoDB",
+      "PostgreSQL",
+      "MySQL",
+      "Redis",
+    ],
   },
   {
     group: "Cloud and tooling",
