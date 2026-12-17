@@ -1,56 +1,74 @@
-# Welcome to your Expo app 👋
+# Ishita Sharma | Portfolio
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+A one-page portfolio built as a **universal Expo app**: the same TypeScript codebase runs as a statically rendered website and as an iOS/Android app in Expo Go.
 
-## Get started
+**Live site:** _add your EAS Hosting URL here_
 
-1. Install dependencies
+## Stack
 
-   ```bash
-   npm install
-   ```
+| Layer | Choice | Why |
+| --- | --- | --- |
+| Framework | Expo SDK 58, React Native 0.88, React 19 | One codebase for web, iOS and Android |
+| Routing | Expo Router (file-based, `src/app/`) | Same routes on every platform; static HTML per route on web |
+| Styling | NativeWind v4 (Tailwind CSS v3) | Tailwind classes compiled to native styles on mobile and to real CSS on web |
+| Web output | `"output": "static"` | Pre-rendered HTML at build time: fast first paint, crawlable, no server needed |
+| Hosting | EAS Hosting | Built for Expo Router web exports; immutable deploys with instant rollback |
+| Tests | Playwright | E2E tests against the production build, on desktop and an emulated phone |
+| CI/CD | GitHub Actions | Typecheck, build and test on every PR; deploy on push to `main` |
 
-2. Start the app
+## Project structure
 
-   ```bash
-   npx expo start
-   ```
-
-In the output, you'll find options to open the app in a
-
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **src/app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
-
-```bash
-npm run reset-project
+```
+src/
+  app/                 Routes (Expo Router). Every file here is a screen.
+    _layout.tsx        Root layout: imports global CSS, sets up the Stack navigator
+    index.tsx          The portfolio page ("/")
+    +html.tsx          Web-only HTML shell used during static rendering
+    +not-found.tsx     404 route
+  components/          Section, ProjectCard, Chip, ThemeToggle
+  data/profile.ts      All site content, kept separate from layout
+  global.css           Tailwind directives, compiled by NativeWind
+e2e/                   Playwright tests
+.github/workflows/     CI pipeline
 ```
 
-This command will move the starter code to the **example** directory and create a blank **src/app** directory where you can start developing.
+## Run it locally
 
-### Other setup steps
+Requires Node.js 22.13+ (or 24.3+).
 
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
+```bash
+npm install
+npm start            # dev server; press w for web, or scan the QR code with Expo Go
+```
 
-## Learn more
+Expo Go has to support the same SDK as the project (SDK 58). If the store version of Expo Go is older, run `npm run android` with an Android device or emulator connected (Expo CLI installs the matching Expo Go), or use `npx eas-cli go` on iOS.
 
-To learn more about developing your project with Expo, look at the following resources:
+## Build and test
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+```bash
+npm run typecheck    # TypeScript
+npm run export:web   # static export to dist/
+npx playwright install chromium
+npm run test:e2e     # serves dist/ and runs the tests on desktop and mobile viewports
+```
 
-## Join the community
+The tests check that:
+1. Every section renders, there are six project cards with one metric each, and the page has no horizontal overflow
+2. The email and LinkedIn links have the correct `href`s
+3. The theme toggle switches the `dark` class on `<html>` both ways
 
-Join our community of developers creating universal apps.
+## Deploy
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+One-time setup:
+
+```bash
+npx eas-cli@latest login
+npx eas-cli@latest init          # links the project and adds its ID to app.json
+npm run deploy                   # export + eas deploy --prod; pick your subdomain on first run
+```
+
+After that, deployment is automatic. Create a token at expo.dev (Account settings, Access tokens), add it to the GitHub repo as the `EXPO_TOKEN` secret, and every push to `main` that passes the tests is deployed to production.
+
+## Contact
+
+ishitasharma.dev09@gmail.com · [linkedin.com/in/ishitasharma9](https://www.linkedin.com/in/ishitasharma9)
